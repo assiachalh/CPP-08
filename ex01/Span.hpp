@@ -5,24 +5,27 @@
 #include <algorithm>
 #include <stdexcept>
 
-
 class Span
 {
-    private:
+private:
     std::vector<int> n;
     unsigned int maxSize;
-    
-    public:
+
+public:
     Span(unsigned int N);
     void addNumber(int number);
     int shortestSpan() const;
     int longestSpan() const;
     template <typename iter>
-    int addRange(iter begin, iter end);
+    void addRange(iter begin, iter end)
+    {
+        if (n.size() + std::distance(begin, end) > maxSize)
+            throw SpanFullException();
+        n.insert(n.end(), begin, end);
+    }
     Span(const Span &other);
     Span &operator=(const Span &other);
     ~Span();
-
 
     class SpanFullException : public std::exception
     {

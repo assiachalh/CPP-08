@@ -1,6 +1,5 @@
 #include "Span.hpp"
 
-
 Span::Span(unsigned int N) : maxSize(N)
 {
 }
@@ -8,6 +7,7 @@ Span::Span(unsigned int N) : maxSize(N)
 Span::Span(const Span &other) : n(other.n), maxSize(other.maxSize)
 {
 }
+
 Span &Span::operator=(const Span &other)
 {
     if (this != &other)
@@ -17,6 +17,7 @@ Span &Span::operator=(const Span &other)
     }
     return *this;
 }
+
 Span::~Span()
 {
 }
@@ -34,6 +35,7 @@ int Span::longestSpan() const
         throw NotSpanException();
     return *std::max_element(n.begin(), n.end()) - *std::min_element(n.begin(), n.end());
 }
+
 int Span::shortestSpan() const
 {
     if (n.size() <= 1)
